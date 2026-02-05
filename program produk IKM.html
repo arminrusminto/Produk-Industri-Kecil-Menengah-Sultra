@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===============================
+     JUDUL WEBSITE (TAB BROWSER)
+     =============================== -->
+<title>Produk IKM Sulawesi Tenggara</title>
+
+<!-- ===============================
+     STYLE / DESAIN WEBSITE
+     =============================== -->
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:#0a4d8c;
+    color:#fff;
+    padding:25px;
+    text-align:center;
+}
+nav{
+    background:#063970;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+nav button{
+    background:none;
+    border:none;
+    color:#fff;
+    padding:12px 16px;
+    cursor:pointer;
+    font-size:14px;
+}
+nav button:hover{
+    background:#0a4d8c;
+}
+.container{
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+.card{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 8px rgba(0,0,0,.1);
+}
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+.card-body{
+    padding:15px;
+}
+.card-body h3{
+    margin:0;
+    color:#0a4d8c;
+}
+.card-body p{
+    font-size:14px;
+}
+.card-body a{
+    display:inline-block;
+    margin-top:8px;
+    padding:7px 12px;
+    font-size:13px;
+    color:#fff;
+    text-decoration:none;
+    border-radius:5px;
+}
+.wa{background:#25D366;}
+.maps{background:#0a4d8c;}
+iframe{
+    width:100%;
+    height:150px;
+    border:0;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===============================
+     HEADER
+     =============================== -->
+<header>
+<h1>Produk Industri Kecil Menengah (IKM)</h1>
+<p>Provinsi Sulawesi Tenggara</p>
+</header>
+
+<!-- ===============================
+     MENU KABUPATEN/KOTA (OTOMATIS)
+     =============================== -->
+<nav id="menu"></nav>
+
+<!-- ===============================
+     TEMPAT PRODUK DITAMPILKAN
+     =============================== -->
+<div class="container" id="konten"></div>
+
+<script>
+/* =========================================================
+   DATA PRODUK IKM
+   👉 SEMUA DATA PRODUK ADA DI SINI
+   👉 MAU EDIT / TAMBAH PRODUK → EDIT BAGIAN INI SAJA
+   ========================================================= */
+
+const dataIKM = {
+
+"Kota Kendari":[
+{nama:"IKM Abon Ikan",foto:"https://picsum.photos/400/300?1",deskripsi:"Abon ikan khas Kendari.",hp:"628111111111",alamat:"Kendari",maps:"https://www.google.com/maps?q=kendari&output=embed",mapsLink:"https://maps.google.com?q=kendari"},
+{nama:"IKM Kerupuk Rumput Laut",foto:"https://picsum.photos/400/300?2",deskripsi:"Kerupuk rumput laut.",hp:"628111111112",alamat:"Kendari",maps:"https://www.google.com/maps?q=kendari&output=embed",mapsLink:"https://maps.google.com?q=kendari"},
+{nama:"IKM Tenun Tolaki",foto:"https://picsum.photos/400/300?3",deskripsi:"Tenun khas Tolaki.",hp:"628111111113",alamat:"Kendari",maps:"https://www.google.com/maps?q=kendari&output=embed",mapsLink:"https://maps.google.com?q=kendari"},
+{nama:"IKM Sambal Roa",foto:"https://picsum.photos/400/300?4",deskripsi:"Sambal ikan roa.",hp:"628111111114",alamat:"Kendari",maps:"https://www.google.com/maps?q=kendari&output=embed",mapsLink:"https://maps.google.com?q=kendari"},
+{nama:"IKM Kopi Lokal",foto:"https://picsum.photos/400/300?5",deskripsi:"Kopi lokal Sultra.",hp:"628111111115",alamat:"Kendari",maps:"https://www.google.com/maps?q=kendari&output=embed",mapsLink:"https://maps.google.com?q=kendari"}
+],
+
+"Kota Baubau":[
+{nama:"IKM Tenun Buton",foto:"https://picsum.photos/400/300?6",deskripsi:"Tenun khas Buton.",hp:"628122222221",alamat:"Baubau",maps:"https://www.google.com/maps?q=baubau&output=embed",mapsLink:"https://maps.google.com?q=baubau"},
+{nama:"IKM Kasoami",foto:"https://picsum.photos/400/300?7",deskripsi:"Olahan singkong.",hp:"628122222222",alamat:"Baubau",maps:"https://www.google.com/maps?q=baubau&output=embed",mapsLink:"https://maps.google.com?q=baubau"},
+{nama:"IKM Abon Tuna",foto:"https://picsum.photos/400/300?8",deskripsi:"Abon tuna.",hp:"628122222223",alamat:"Baubau",maps:"https://www.google.com/maps?q=baubau&output=embed",mapsLink:"https://maps.google.com?q=baubau"},
+{nama:"IKM Kerajinan Kerang",foto:"https://picsum.photos/400/300?9",deskripsi:"Souvenir kerang.",hp:"628122222224",alamat:"Baubau",maps:"https://www.google.com/maps?q=baubau&output=embed",mapsLink:"https://maps.google.com?q=baubau"},
+{nama:"IKM Kue Tradisional",foto:"https://picsum.photos/400/300?10",deskripsi:"Kue khas Baubau.",hp:"628122222225",alamat:"Baubau",maps:"https://www.google.com/maps?q=baubau&output=embed",mapsLink:"https://maps.google.com?q=baubau"}
+],
+
+
+"Kabupaten Konawe":[
+{nama:"IKM Beras Lokal",foto:"https://picsum.photos/400/300?11",deskripsi:"Beras Konawe.",hp:"628133333331",alamat:"Konawe",maps:"https://www.google.com/maps?q=konawe&output=embed",mapsLink:"https://maps.google.com?q=konawe"},
+{nama:"IKM Gula Aren",foto:"https://picsum.photos/400/300?12",deskripsi:"Gula aren alami.",hp:"628133333332",alamat:"Konawe",maps:"https://www.google.com/maps?q=konawe&output=embed",mapsLink:"https://maps.google.com?q=konawe"},
+{nama:"IKM Keripik Pisang",foto:"https://picsum.photos/400/300?13",deskripsi:"Keripik pisang.",hp:"628133333333",alamat:"Konawe",maps:"https://www.google.com/maps?q=konawe&output=embed",mapsLink:"https://maps.google.com?q=konawe"},
+{nama:"IKM Abon Sapi",foto:"https://picsum.photos/400/300?14",deskripsi:"Abon sapi.",hp:"628133333334",alamat:"Konawe",maps:"https://www.google.com/maps?q=konawe&output=embed",mapsLink:"https://maps.google.com?q=konawe"},
+{nama:"IKM Kerajinan Kayu",foto:"https://picsum.photos/400/300?15",deskripsi:"Kerajinan kayu.",hp:"628133333335",alamat:"Konawe",maps:"https://www.google.com/maps?q=konawe&output=embed",mapsLink:"https://maps.google.com?q=konawe"}
+],
+
+"Kabupaten Konawe Selatan":[
+{nama:"IKM Abon Ayam",foto:"https://picsum.photos/400/300?16",deskripsi:"Abon ayam.",hp:"628144444441",alamat:"Konawe Selatan",maps:"https://www.google.com/maps?q=konawe+selatan&output=embed",mapsLink:"https://maps.google.com?q=konawe+selatan"},
+{nama:"IKM Kripik Singkong",foto:"https://picsum.photos/400/300?17",deskripsi:"Kripik singkong.",hp:"628144444442",alamat:"Konawe Selatan",maps:"https://www.google.com/maps?q=konawe+selatan&output=embed",mapsLink:"https://maps.google.com?q=konawe+selatan"},
+{nama:"IKM Kerajinan Rotan",foto:"https://picsum.photos/400/300?18",deskripsi:"Anyaman rotan.",hp:"628144444443",alamat:"Konawe Selatan",maps:"https://www.google.com/maps?q=konawe+selatan&output=embed",mapsLink:"https://maps.google.com?q=konawe+selatan"},
+{nama:"IKM Sambal Lokal",foto:"https://picsum.photos/400/300?19",deskripsi:"Sambal khas.",hp:"628144444444",alamat:"Konawe Selatan",maps:"https://www.google.com/maps?q=konawe+selatan&output=embed",mapsLink:"https://maps.google.com?q=konawe+selatan"},
+{nama:"IKM Kue Basah",foto:"https://picsum.photos/400/300?20",deskripsi:"Kue basah.",hp:"628144444445",alamat:"Konawe Selatan",maps:"https://www.google.com/maps?q=konawe+selatan&output=embed",mapsLink:"https://maps.google.com?q=konawe+selatan"}
+],
+
+
+/* =========================================================
+   UNTUK KABUPATEN/KOTA LAIN
+   POLA SAMA, JUMLAH PRODUK SAMA (5)
+   ========================================================= */
+
+"Kabupaten Konawe Utara":[], "Kabupaten Konawe Kepulauan":[],
+"Kabupaten Kolaka":[], "Kabupaten Kolaka Timur":[], "Kabupaten Kolaka Utara":[],
+"Kabupaten Muna":[], "Kabupaten Muna Barat":[],
+"Kabupaten Buton":[], "Kabupaten Buton Selatan":[],
+"Kabupaten Buton Tengah":[], "Kabupaten Buton Utara":[],
+"Kabupaten Wakatobi":[], "Kabupaten Bombana":[]
+
+};
+
+/* =========================================================
+   MEMBUAT MENU OTOMATIS
+   ========================================================= */
+const menu=document.getElementById("menu");
+const konten=document.getElementById("konten");
+
+Object.keys(dataIKM).forEach(kab=>{
+    const btn=document.createElement("button");
+    btn.innerText=kab;
+    btn.onclick=()=>tampil(kab);
+    menu.appendChild(btn);
+});
+
+/* =========================================================
+   FUNGSI MENAMPILKAN PRODUK
+   ========================================================= */
+function tampil(kab){
+    konten.innerHTML="";
+    if(dataIKM[kab].length===0){
+        konten.innerHTML="<p>Data produk belum diinput.</p>";
+        return;
+    }
+    dataIKM[kab].forEach(p=>{
+        konten.innerHTML+=`
+        <div class="card">
+            <img src="${p.foto}">
+            <div class="card-body">
+                <h3>${p.nama}</h3>
+                <p>${p.deskripsi}</p>
+                <p><b>Alamat:</b> ${p.alamat}</p>
+                <a class="wa" href="https://wa.me/${p.hp}" target="_blank">WhatsApp</a>
+                <a class="maps" href="${p.mapsLink}" target="_blank">Maps</a>
+                <iframe src="${p.maps}"></iframe>
+            </div>
+        </div>`;
+    });
+}
+</script>
+
+</body>
+</html>
